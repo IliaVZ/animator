@@ -1,0 +1,382 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+/* A column: the top bar, the stage holding the canvas, and the controls. */
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 45%, #15152a 0%, #0a0a14 70%);
+}
+
+/* Top bar: brand, drawing picker, and status. */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #1f1f38;
+}
+.brand {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+  font-style: italic;
+}
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.drawing-select {
+  appearance: none;
+  background: #14142a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d4c5a0' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  color: #e8d8b0;
+  border: 1px solid #3a3a5e;
+  border-radius: 6px;
+  padding: 5px 30px 5px 10px;
+  font: inherit;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  cursor: pointer;
+  min-width: 150px;
+}
+.drawing-select:hover, .drawing-select:focus { border-color: #8a7a5a; outline: none; }
+.drawing-select option { background: #14142a; }
+/* The game's entry, last in the menu, in gold; and the menu while it's open. */
+.drawing-select option.tetris-option {
+  color: #f0c869;
+  font-weight: 700;
+  background: #221c10;
+}
+.drawing-select.is-tetris {
+  color: #f0c869;
+  border-color: #8a6a2a;
+  background-color: #1c1810;
+  box-shadow: 0 0 12px rgba(240, 200, 105, 0.18);
+}
+
+.status { margin-left: auto; }
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #8a8aaa;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+}
+.status-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7fd99a;
+  box-shadow: 0 0 8px #7fd99a;
+}
+.status-dot.error { color: #ff9a8a; }
+.status-dot.game { color: #e8d8b0; }
+.status-dot.game::before { background: #f0c869; box-shadow: 0 0 8px #f0c869; }
+.status-dot.error::before { background: #ff6b5b; box-shadow: 0 0 8px #ff6b5b; }
+
+/* The stage fills the space between the bars and centres the square canvas. */
+.stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  container-type: size;
+}
+
+/* A centred square that fits the (possibly non-square) stage, so drawings
+   aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  border-radius: 10px;
+  background: #0c0c18;
+  box-shadow:
+    0 0 0 1px #20203a,
+    0 20px 60px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.25s, filter 0.25s;
+}
+/* While the code is broken, the last good drawing stays, dimmed. */
+.canvas.stale { opacity: 0.45; filter: saturate(0.4); }
+
+.error-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  max-width: min(90%, 640px);
+  padding: 9px 14px;
+  border: 1px solid #6a2a2a;
+  border-left: 3px solid #ff6b5b;
+  border-radius: 6px;
+  background: rgba(30, 10, 14, 0.92);
+  color: #ffb4a8;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: toast-in 0.2s ease-out;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+}
+
+/* ── Playback controls ──────────────────────────────────────────────────── */
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding: 12px 20px 14px;
+  border-top: 1px solid #1f1f38;
+  background: rgba(15, 15, 30, 0.6);
+}
+.transport { display: flex; align-items: center; gap: 8px; }
+
+.round-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #3a3a5e;
+  background: #16162c;
+  color: #d4c5a0;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+}
+.round-btn .icon { width: 17px; height: 17px; }
+.round-btn.primary .icon { width: 18px; height: 18px; }
+.round-btn:hover { background: #22223e; border-color: #5a5a8a; }
+.round-btn:active { transform: scale(0.93); }
+.round-btn.primary {
+  width: 40px;
+  height: 40px;
+  font-size: 12px;
+  letter-spacing: -1px;
+  border: none;
+  background: linear-gradient(135deg, #f0c869, #e0785a);
+  color: #1a1020;
+  box-shadow: 0 4px 14px rgba(224, 120, 90, 0.35);
+}
+.round-btn.primary:hover { filter: brightness(1.08); }
+
+/* A labelled range slider whose track is filled up to its value (--fill). */
+.slider {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider-label {
+  color: #8a8aaa;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: 42px;
+}
+.slider-value {
+  width: 44px;
+  text-align: right;
+  color: #e8d8b0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.slider input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.slider input[type="range"]:focus { outline: none; }
+.slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f0c869, #e0785a var(--fill), #2a2a48 var(--fill));
+}
+.slider input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f0c869, #e0785a var(--fill), #2a2a48 var(--fill));
+}
+.slider input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #f5e6c4;
+  border: none;
+  box-shadow: 0 0 0 3px rgba(240, 200, 105, 0.25);
+  transition: box-shadow 0.15s;
+}
+.slider input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f5e6c4;
+  border: none;
+  box-shadow: 0 0 0 3px rgba(240, 200, 105, 0.25);
+}
+.slider input[type="range"]:hover::-webkit-slider-thumb,
+.slider input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(240, 200, 105, 0.25);
+}
+.slider input[type="range"]:hover::-moz-range-thumb,
+.slider input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 6px rgba(240, 200, 105, 0.25);
+}
